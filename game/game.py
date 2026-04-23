@@ -20,3 +20,9 @@ class GuessTheMelodyGame:
 
     def next_turn(self):
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
+
+    def guess(self, answer):
+        if answer == self.current_melody.answer:
+            self.current_player.add_point()
+            return True
+        return False

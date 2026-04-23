@@ -46,10 +46,20 @@ def test_turn_cycles_back_to_first_player():
     game.next_turn()
 
     assert game.current_player.name == "Игрок 1"
-    
+
 def test_game_returns_current_melody():
     players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
     melodies = [Melody("Песня 1", "Король и Шут")]
     game = GuessTheMelodyGame(players, melodies)
 
     assert game.current_melody.title == "Песня 1"
+
+def test_correct_answer_adds_point_to_current_player():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Король и Шут")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    result = game.guess("Король и Шут")
+
+    assert result is True
+    assert game.current_player.score == 1
