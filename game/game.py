@@ -37,3 +37,7 @@ class GuessTheMelodyGame:
     
     def is_over(self):
         return self.current_melody_index >= len(self.melodies)
+    
+    def get_winners(self):
+        max_score = max(player.score for player in self.players)
+        return [player for player in self.players if player.score == max_score]

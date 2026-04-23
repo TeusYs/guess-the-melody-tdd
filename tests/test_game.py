@@ -125,3 +125,22 @@ def test_current_melody_is_none_when_game_is_over():
     game.guess("Ответ 1")
 
     assert game.current_melody is None
+
+def test_game_returns_winners():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [
+        Melody("Песня 1", "Ответ 1"),
+        Melody("Песня 2", "Ответ 2"),
+        Melody("Песня 3", "Ответ 3"),
+    ]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.guess("Ответ 1")
+    game.guess("мимо")
+    game.guess("Ответ 3")
+
+    winners = game.get_winners()
+
+    assert len(winners) == 2
+    assert winners[0].name == "Игрок 1"
+    assert winners[1].name == "Игрок 3"
