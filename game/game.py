@@ -22,7 +22,10 @@ class GuessTheMelodyGame:
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
 
     def guess(self, answer):
-        if answer == self.current_melody.answer:
+        normalized_user_answer = answer.strip().lower()
+        normalized_correct_answer = self.current_melody.answer.strip().lower()
+
+        if normalized_user_answer == normalized_correct_answer:
             self.current_player.add_point()
             return True
         return False

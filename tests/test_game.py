@@ -73,3 +73,13 @@ def test_wrong_answer_does_not_add_point():
 
     assert result is False
     assert game.current_player.score == 0
+
+def test_answer_comparison_ignores_case_and_spaces():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Король и Шут")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    result = game.guess("  король и шут ")
+
+    assert result is True
+    assert game.current_player.score == 1
