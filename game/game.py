@@ -30,4 +30,5 @@ class GuessTheMelodyGame:
             self.current_player.add_point()
 
         self.current_melody_index += 1
+        self.next_turn()
         return is_correct

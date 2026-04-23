@@ -62,7 +62,7 @@ def test_correct_answer_adds_point_to_current_player():
     result = game.guess("Король и Шут")
 
     assert result is True
-    assert game.current_player.score == 1
+    assert players[0].score == 1
 
 def test_wrong_answer_does_not_add_point():
     players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
@@ -82,7 +82,7 @@ def test_answer_comparison_ignores_case_and_spaces():
     result = game.guess("  король и шут ")
 
     assert result is True
-    assert game.current_player.score == 1
+    assert players[0].score == 1
 
 def test_game_moves_to_next_melody_after_guess():
     players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
@@ -95,3 +95,15 @@ def test_game_moves_to_next_melody_after_guess():
     game.guess("Ответ 1")
 
     assert game.current_melody.title == "Песня 2"
+
+def test_turn_moves_to_next_player_after_guess():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [
+        Melody("Песня 1", "Ответ 1"),
+        Melody("Песня 2", "Ответ 2"),
+    ]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.guess("Ответ 1")
+
+    assert game.current_player.name == "Игрок 2"
