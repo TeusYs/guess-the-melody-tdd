@@ -83,3 +83,15 @@ def test_answer_comparison_ignores_case_and_spaces():
 
     assert result is True
     assert game.current_player.score == 1
+
+def test_game_moves_to_next_melody_after_guess():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [
+        Melody("Песня 1", "Ответ 1"),
+        Melody("Песня 2", "Ответ 2"),
+    ]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.guess("Ответ 1")
+
+    assert game.current_melody.title == "Песня 2"

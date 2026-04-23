@@ -25,7 +25,9 @@ class GuessTheMelodyGame:
         normalized_user_answer = answer.strip().lower()
         normalized_correct_answer = self.current_melody.answer.strip().lower()
 
-        if normalized_user_answer == normalized_correct_answer:
+        is_correct = normalized_user_answer == normalized_correct_answer
+        if is_correct:
             self.current_player.add_point()
-            return True
-        return False
+
+        self.current_melody_index += 1
+        return is_correct
