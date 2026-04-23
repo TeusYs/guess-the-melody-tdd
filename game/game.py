@@ -7,3 +7,9 @@ class GuessTheMelodyGame:
 
         self.players = players
         self.melodies = melodies
+        self.current_player_index = 0
+        self.current_melody_index = 0
+
+    @property
+    def current_player(self):
+        return self.players[self.current_player_index]

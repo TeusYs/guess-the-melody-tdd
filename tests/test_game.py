@@ -1,7 +1,7 @@
 import pytest
 from game.game import GuessTheMelodyGame
 from game.player import Player
-
+from game.melody import Melody
 
 def test_game_accepts_three_players():
     players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
@@ -19,3 +19,10 @@ def test_game_requires_at_least_one_melody():
     players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
     with pytest.raises(ValueError):
         GuessTheMelodyGame(players, [])
+
+def test_current_player_is_first_player_initially():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Ответ 1")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    assert game.current_player.name == "Игрок 1"
