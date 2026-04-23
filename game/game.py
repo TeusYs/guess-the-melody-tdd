@@ -32,3 +32,6 @@ class GuessTheMelodyGame:
         self.current_melody_index += 1
         self.next_turn()
         return is_correct
+    
+    def is_over(self):
+        return self.current_melody_index >= len(self.melodies)

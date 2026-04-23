@@ -107,3 +107,12 @@ def test_turn_moves_to_next_player_after_guess():
     game.guess("Ответ 1")
 
     assert game.current_player.name == "Игрок 2"
+
+def test_game_is_over_when_all_melodies_are_used():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Ответ 1")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.guess("Ответ 1")
+
+    assert game.is_over() is True
