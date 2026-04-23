@@ -16,6 +16,8 @@ class GuessTheMelodyGame:
 
     @property
     def current_melody(self):
+        if self.is_over():
+            return None
         return self.melodies[self.current_melody_index]
 
     def next_turn(self):

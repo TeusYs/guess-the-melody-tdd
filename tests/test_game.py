@@ -116,3 +116,12 @@ def test_game_is_over_when_all_melodies_are_used():
     game.guess("Ответ 1")
 
     assert game.is_over() is True
+
+def test_current_melody_is_none_when_game_is_over():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Ответ 1")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.guess("Ответ 1")
+
+    assert game.current_melody is None
