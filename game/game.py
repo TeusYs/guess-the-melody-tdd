@@ -14,5 +14,9 @@ class GuessTheMelodyGame:
     def current_player(self):
         return self.players[self.current_player_index]
 
+    @property
+    def current_melody(self):
+        return self.melodies[self.current_melody_index]
+
     def next_turn(self):
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
