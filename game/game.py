@@ -24,6 +24,9 @@ class GuessTheMelodyGame:
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
 
     def guess(self, answer):
+        if self.is_over():
+            raise ValueError("Игра уже завершена")
+
         normalized_user_answer = answer.strip().lower()
         normalized_correct_answer = self.current_melody.answer.strip().lower()
 
@@ -34,10 +37,10 @@ class GuessTheMelodyGame:
         self.current_melody_index += 1
         self.next_turn()
         return is_correct
-    
+
     def is_over(self):
         return self.current_melody_index >= len(self.melodies)
-    
+
     def get_winners(self):
         max_score = max(player.score for player in self.players)
         return [player for player in self.players if player.score == max_score]
