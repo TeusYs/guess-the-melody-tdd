@@ -15,4 +15,4 @@ class GuessTheMelodyGame:
         return self.players[self.current_player_index]
 
     def next_turn(self):
-        self.current_player_index += 1
+        self.current_player_index = (self.current_player_index + 1) % len(self.players)

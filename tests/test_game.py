@@ -35,3 +35,14 @@ def test_turn_moves_to_next_player():
     game.next_turn()
 
     assert game.current_player.name == "Игрок 2"
+
+def test_turn_cycles_back_to_first_player():
+    players = [Player("Игрок 1"), Player("Игрок 2"), Player("Игрок 3")]
+    melodies = [Melody("Песня 1", "Ответ 1")]
+    game = GuessTheMelodyGame(players, melodies)
+
+    game.next_turn()
+    game.next_turn()
+    game.next_turn()
+
+    assert game.current_player.name == "Игрок 1"
